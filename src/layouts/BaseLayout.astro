@@ -1,0 +1,72 @@
+---
+import { useTranslations, switchLang } from "../i18n/utils";
+
+interface Props {
+  lang: "zh" | "en";
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+function href(path: string) {
+  return `/${lang}${path}`;
+}
+---
+
+<!DOCTYPE html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Zimo Yang - Economics Undergraduate at WISE, Xiamen University. Research in Economic History." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Zimo Yang · Economics & Economic History</title>
+  </head>
+  <body>
+    <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/5">
+      <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
+        <a href={href("/")} class="text-lg font-semibold text-white hover:text-accent-400 transition-colors">
+          Zimo Yang
+        </a>
+        <div class="flex items-center gap-6">
+          <a href={href("/")} class="text-sm text-text-secondary hover:text-white transition-colors">{t("nav.home")}</a>
+          <a href={href("/about")} class="text-sm text-text-secondary hover:text-white transition-colors">{t("nav.about")}</a>
+          <a href={href("/research")} class="text-sm text-text-secondary hover:text-white transition-colors">{t("nav.research")}</a>
+          <a href={href("/resume")} class="text-sm text-text-secondary hover:text-white transition-colors">{t("nav.resume")}</a>
+          <a href={href("/contact")} class="text-sm text-text-secondary hover:text-white transition-colors">{t("nav.contact")}</a>
+          <button
+            id="lang-switch"
+            class="text-sm px-3 py-1 rounded-full border border-white/10 text-text-secondary hover:text-white hover:border-accent-400 transition-all"
+            data-switch-to={switchLang(lang, Astro.url.pathname)}
+          >
+            {lang === "zh" ? "EN" : "中文"}
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <slot />
+    </main>
+    <footer class="border-t border-white/5 py-8 text-center">
+      <p class="text-text-muted text-sm">{t("footer.copyright")}</p>
+      <p class="text-text-muted text-xs mt-1">{t("footer.builtWith")}</p>
+    </footer>
+    <div id="particles" class="fixed inset-0 -z-10 pointer-events-none"></div>
+  </body>
+</html>
+
+<script>
+  document.getElementById("lang-switch")?.addEventListener("click", function () {
+    window.location.href = this.getAttribute("data-switch-to")!;
+  });
+</script>
+
+<script>
+  import { initParticles } from "../scripts/particles";
+  initParticles();
+</script>

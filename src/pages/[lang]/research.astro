@@ -1,0 +1,43 @@
+---
+import { useTranslations } from "../../i18n/utils";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return [{ params: { lang: "zh" } }, { params: { lang: "en" } }];
+}
+
+const { lang } = Astro.params as { lang: "zh" | "en" };
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang}>
+  <section class="pt-24 pb-16">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12 text-gradient">{t("research.title")}</h2>
+
+      <div class="space-y-8">
+        {
+          (t("research.items") as unknown as any[]).map((item: any, i: number) => (
+            <div class="glass rounded-2xl p-6 card-hover" style={`animation-delay:${i * 0.15}s`}>
+              <div class="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
+                <div>
+                  <span class="text-accent-400 text-xs tracking-widest uppercase">{item.role}</span>
+                  <p class="text-white font-semibold mt-1">{item.org}</p>
+                </div>
+                <span class="text-text-muted text-xs mt-2 md:mt-0">{item.period}</span>
+              </div>
+              <ul class="space-y-2 mt-4">
+                {item.highlights.map((h: string) => (
+                  <li class="text-text-secondary text-sm leading-relaxed flex items-start gap-2">
+                    <span class="text-accent-400 mt-1 flex-shrink-0">&#9656;</span>
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

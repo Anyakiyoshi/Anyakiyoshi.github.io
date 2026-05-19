@@ -1,0 +1,38 @@
+---
+import { useTranslations } from "../../i18n/utils";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return [{ params: { lang: "zh" } }, { params: { lang: "en" } }];
+}
+
+const { lang } = Astro.params as { lang: "zh" | "en" };
+const t = useTranslations(lang);
+
+function path(p: string) {
+  return `/${lang}${p}`;
+}
+---
+
+<BaseLayout lang={lang}>
+  <section class="min-h-screen flex items-center justify-center relative">
+    <div class="max-w-3xl mx-auto px-6 text-center animate-fade-up">
+      <p class="text-accent-400 text-sm tracking-widest uppercase mb-4">{t("home.greeting")}</p>
+      <h1 class="text-5xl md:text-7xl font-bold mb-4">
+        <span class="text-gradient">{t("home.name")}</span>
+      </h1>
+      <p class="text-xl md:text-2xl text-text-secondary font-light mb-2">{t("home.subtitle")}</p>
+      <p class="text-sm text-text-muted mb-2">{t("home.school")}</p>
+      <p class="text-xs text-text-muted mb-8">{t("home.program")}</p>
+      <p class="text-text-secondary max-w-xl mx-auto leading-relaxed mb-10">{t("home.intro")}</p>
+      <div class="flex gap-4 justify-center">
+        <a href={path("/about")} class="px-6 py-3 bg-accent-500 text-white rounded-full text-sm font-medium hover:bg-accent-600 transition-colors">
+          {t("home.cta")}
+        </a>
+        <a href={path("/contact")} class="px-6 py-3 border border-white/10 text-text-secondary rounded-full text-sm font-medium hover:border-accent-400 hover:text-white transition-all">
+          {t("nav.contact")}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,56 @@
+---
+import { useTranslations } from "../../i18n/utils";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return [{ params: { lang: "zh" } }, { params: { lang: "en" } }];
+}
+
+const { lang } = Astro.params as { lang: "zh" | "en" };
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang}>
+  <section class="pt-24 pb-16">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12 text-gradient">{t("about.title")}</h2>
+
+      <div class="grid md:grid-cols-2 gap-8 mb-12">
+        <div class="glass rounded-2xl p-6 card-hover">
+          <h3 class="text-accent-400 text-sm tracking-widest uppercase mb-4">{t("about.education")}</h3>
+          {
+            (t("about.educationItems") as unknown as any[]).map((item: any) => (
+              <div class="space-y-2">
+                <p class="font-semibold text-white">{item.school}</p>
+                <p class="text-text-secondary text-sm">{item.degree}</p>
+                <p class="text-text-muted text-xs">{item.period} — {item.gpa}</p>
+                <p class="text-text-secondary text-sm leading-relaxed mt-3">{item.detail}</p>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="space-y-6">
+          <div class="glass rounded-2xl p-6 card-hover">
+            <h3 class="text-accent-400 text-sm tracking-widest uppercase mb-4">{t("about.interests")}</h3>
+            <p class="text-text-secondary text-sm leading-relaxed">{t("about.interestsDesc")}</p>
+          </div>
+          <div class="glass rounded-2xl p-6 card-hover">
+            <h3 class="text-accent-400 text-sm tracking-widest uppercase mb-4">{t("about.languages")}</h3>
+            <ul class="space-y-1">
+              {
+                (t("about.languagesList") as unknown as string[]).map((lang: string) => (
+                  <li class="text-text-secondary text-sm">&#8226; {lang}</li>
+                ))
+              }
+            </ul>
+          </div>
+          <div class="glass rounded-2xl p-6 card-hover">
+            <h3 class="text-accent-400 text-sm tracking-widest uppercase mb-4">{t("about.skills")}</h3>
+            <p class="text-text-secondary text-sm leading-relaxed">{t("about.skillsDesc")}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

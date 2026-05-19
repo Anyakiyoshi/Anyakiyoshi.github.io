@@ -1,0 +1,11 @@
+---
+const { currentLang, currentPath } = Astro.props;
+import { switchLang } from "../i18n/utils";
+---
+
+<button
+  class="text-sm px-3 py-1 rounded-full border border-white/10 text-text-secondary hover:text-white hover:border-accent-400 transition-all"
+  onclick={`window.location.href='${switchLang(currentLang, currentPath)}'`}
+>
+  {currentLang === "zh" ? "EN" : "中文"}
+</button>
